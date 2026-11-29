@@ -66,6 +66,21 @@ async function main() {
     });
   }
 
+   // Spaces patrons can book (names match the booking form)
+  const spaces = [
+    { name: 'Quiet study room', capacity: 4 },
+    { name: 'Group study room', capacity: 8 },
+    { name: 'Computer lab', capacity: 20 },
+    { name: 'Meeting room', capacity: 10 },
+  ];
+
+  for (const space of spaces) {
+    await prisma.space.upsert({
+      where: { name: space.name },
+      update: {},
+      create: space,
+    });
+  }
   // Sample librarian account for testing the protected routes.
   // Sample credentials for local testing only. Change them for real use.
   const passwordHash = await bcrypt.hash('Librarian123!', 10);
