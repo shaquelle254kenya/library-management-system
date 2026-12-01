@@ -1,6 +1,14 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useReadingList } from '../context/ReadingListContext.jsx';
 
+function getUser() {
+  try {
+    return JSON.parse(localStorage.getItem('user'));
+  } catch {
+    return null;
+  }
+}
+
 export default function Navbar() {
   const { count } = useReadingList();
   const navigate = useNavigate();
@@ -10,6 +18,7 @@ export default function Navbar() {
   useLocation();
 
   const isLoggedIn = Boolean(localStorage.getItem('token'));
+  const isLibrarian = getUser()?.role === 'LIBRARIAN';
 
   function handleLogout() {
     localStorage.removeItem('token');
@@ -27,6 +36,13 @@ export default function Navbar() {
         <div className="nav-links">
           <Link to="/">Catalog</Link>
           <Link to="/book-space">Book a space</Link>
+
+          {isLibrarian && (
+            <>
+              <Link to="/admin/borrow-requests">Requests</Link>
+              <Link to="/admin/bookings">Bookings</Link>
+            </>
+          )}
 
           <Link to="/reading-list" className="reading-list-count">
             Reading list: <strong>{count}</strong>
