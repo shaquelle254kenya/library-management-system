@@ -6,6 +6,7 @@ import { BooksModule } from './books/books.module';
 import { BorrowRequestsModule } from './borrow-requests/borrow-requests.module';
 import { GenresModule } from './genres/genres.module';
 import { PrismaModule } from './prisma/prisma.module';
+import { SpacesModule } from './spaces/spaces.module';
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import { PrismaModule } from './prisma/prisma.module';
     BooksModule,
     BorrowRequestsModule,
     BookingsModule,
+    SpacesModule,
   ],
 })
 export class AppModule {}
