@@ -13,6 +13,7 @@ export default function Navbar() {
 
   function handleLogout() {
     localStorage.removeItem('token');
+    localStorage.removeItem('user');
     navigate('/');
   }
 
@@ -27,9 +28,9 @@ export default function Navbar() {
           <Link to="/">Catalog</Link>
           <Link to="/book-space">Book a space</Link>
 
-          <span className="reading-list-count">
+          <Link to="/reading-list" className="reading-list-count">
             Reading list: <strong>{count}</strong>
-          </span>
+          </Link>
 
           {isLoggedIn ? (
             <button type="button" className="nav-button" onClick={handleLogout}>
