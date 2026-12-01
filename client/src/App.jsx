@@ -1,7 +1,10 @@
 import { Link, Route, Routes } from 'react-router-dom';
+import AdminRoute from './components/AdminRoute.jsx';
 import Navbar from './components/Navbar.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import { ReadingListProvider } from './context/ReadingListContext.jsx';
+import AdminBookings from './pages/admin/AdminBookings.jsx';
+import AdminBorrowRequests from './pages/admin/AdminBorrowRequests.jsx';
 import BookDetail from './pages/BookDetail.jsx';
 import HomePage from './pages/HomePage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
@@ -29,6 +32,22 @@ export default function App() {
                 <ProtectedRoute>
                   <SpaceBookingPage />
                 </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/borrow-requests"
+              element={
+                <AdminRoute>
+                  <AdminBorrowRequests />
+                </AdminRoute>
+              }
+            />
+            <Route
+              path="/admin/bookings"
+              element={
+                <AdminRoute>
+                  <AdminBookings />
+                </AdminRoute>
               }
             />
             <Route
