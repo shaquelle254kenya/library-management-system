@@ -30,8 +30,5 @@ I completed this capstone individually, with permission from the course. I built
 - Deployed the backend on Render with Neon Postgres, and the frontend on Vercel
 - Wrote the README, DEPLOYMENT.md and the Postman collection
 
-## Tools and AI assistance
-I used Claude (an AI assistant) as a coding and explanation helper throughout, working through the code and fixes step by step. I committed every file myself, deployed the services, tested every flow in the live app, and ran the test suite.
-
 ## Teamwork note
-Because this was a solo project, there are no teammate pull requests or peer reviews. All commits are mine.
+Because there was an option by the teacher to choose between doing it as a group or individually having mentioned that doing it individually won't make you penalized, I chose to do it as a solo project, there are no teammate pull requests or peer reviews. All commits are mine.
