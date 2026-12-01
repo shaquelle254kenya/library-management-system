@@ -321,3 +321,55 @@ button:disabled {
     padding: 16px;
   }
 }
+/* Reading list */
+.list-button {
+  margin: 0 0 10px;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+}
+
+.list-button.in-list {
+  background: #6b7280;
+}
+
+.reading-list-page {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.reading-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+
+.reading-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.reading-list-item .list-button {
+  margin: 0;
+}
+
+.reading-list-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.reading-list-actions .list-button {
+  margin: 0;
+}
+
+.nav-links a.reading-list-count {
+  color: #1e3a8a;
+}
