@@ -83,11 +83,12 @@ async function main() {
   }
   // Sample librarian account for testing the protected routes.
   // Sample credentials for local testing only. Change them for real use.
-  const passwordHash = await bcrypt.hash('Librarian123!', 10);
+    const librarianPassword = process.env.LIBRARIAN_PASSWORD ?? 'Librarian123!';
+  const passwordHash = await bcrypt.hash(librarianPassword, 10);
 
   await prisma.user.upsert({
     where: { email: 'librarian@library.test' },
-    update: {},
+        update: { password: passwordHash, role: 'LIBRARIAN' },
     create: {
       email: 'librarian@library.test',
       name: 'Sample Librarian',
