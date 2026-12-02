@@ -759,3 +759,135 @@ body.card-mode .nav-links a.reading-list-count {
     display: block;
   }
 }
+/* ---------- Decorations around the card ---------- */
+
+/* Room above and below the card for the decorations */
+.card-scene {
+  padding: 96px 0 100px;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ring-item {
+  position: absolute;
+  height: auto;
+}
+
+/* Sitting on the top edge */
+.ring-tree-top {
+  width: 64px;
+  left: 6%;
+  bottom: calc(100% - 8px);
+}
+
+.ring-doll-top {
+  width: 46px;
+  right: 8%;
+  bottom: calc(100% - 8px);
+}
+
+/* Hanging below the bottom edge */
+.ring-flower-bl {
+  width: 54px;
+  left: 5%;
+  top: calc(100% - 14px);
+}
+
+.ring-tree-bottom {
+  width: 40px;
+  left: 50%;
+  top: calc(100% - 8px);
+  transform: translateX(-50%);
+}
+
+.ring-flower-br {
+  width: 54px;
+  right: 5%;
+  top: calc(100% - 14px);
+}
+
+/* Peeking over the side edges */
+.ring-flower-left {
+  width: 30px;
+  left: -12px;
+  top: 42%;
+  transform: rotate(-20deg);
+}
+
+.ring-flower-right {
+  width: 30px;
+  right: -12px;
+  top: 58%;
+  transform: rotate(25deg);
+}
+
+/* Only shown on wide screens */
+.ring-wide {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .card-scene {
+    padding: 84px 0 92px;
+  }
+}
+
+@media (min-width: 900px) {
+  .card-scene {
+    padding: 150px 0 110px;
+  }
+
+  .ring-tree-top {
+    width: 100px;
+  }
+
+  .ring-doll-top {
+    width: 70px;
+  }
+
+  .ring-flower-bl,
+  .ring-flower-br {
+    width: 80px;
+  }
+
+  .ring-tree-bottom {
+    width: 56px;
+  }
+
+  .ring-flower-left {
+    width: 46px;
+    left: -24px;
+  }
+
+  .ring-flower-right {
+    width: 46px;
+    right: -24px;
+  }
+
+  .ring-wide {
+    display: block;
+  }
+
+  .ring-tree-outside {
+    width: 150px;
+    right: calc(100% + 36px);
+    bottom: 20px;
+  }
+
+  .ring-doll-outside {
+    width: 104px;
+    left: calc(100% + 40px);
+    bottom: 30px;
+  }
+
+  .ring-flower-outside {
+    width: 84px;
+    left: calc(100% + 70px);
+    top: 40px;
+  }
+}
