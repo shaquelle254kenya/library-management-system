@@ -76,9 +76,9 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="card-scene">
-            <FestiveDecor />
+        <div className="card-scene">
       <section className="library-card">
+        <FestiveDecor />
         <h1 className="card-title">Library card</h1>
         <p className="card-sub">Register to request books and book study spaces.</p>
 
