@@ -499,3 +499,183 @@ button:disabled {
 .review-item p {
   margin: 6px 0;
 }
+/* ---------- Library card pages (login and register) ---------- */
+
+body.card-mode {
+  background: #0f3d3e;
+}
+
+body.card-mode .site-header {
+  background: transparent;
+}
+
+body.card-mode .nav-links a.reading-list-count {
+  color: #0f3d3e;
+  background: #ff9f45;
+}
+
+.card-scene {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0 48px;
+}
+
+.library-card {
+  position: relative;
+  width: 100%;
+  max-width: 26rem;
+  padding: 3.4rem 1.75rem 1.5rem;
+  color: #0f3d3e;
+  background: #ff9f45;
+  border-radius: 10px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  transform: rotate(-1deg);
+  animation: card-settle 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* The punched hole */
+.library-card::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  background: #0f3d3e;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+@keyframes card-settle {
+  from {
+    opacity: 0;
+    transform: translateY(-28px) rotate(-4deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-1deg);
+  }
+}
+
+.card-title {
+  margin: 0 0 6px;
+  font-family: 'Bricolage Grotesque', 'Arial Black', Arial, sans-serif;
+  font-size: clamp(2.4rem, 9vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.card-sub {
+  margin: 0 0 22px;
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-size: 1rem;
+}
+
+.card-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.card-field label {
+  display: block;
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.card-field input {
+  width: 100%;
+  padding: 6px 2px;
+  color: #0f3d3e;
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-size: 1.15rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid #0f3d3e;
+  border-radius: 0;
+}
+
+.card-field input:focus-visible {
+  background: rgba(15, 61, 62, 0.1);
+  outline: 3px solid #0f3d3e;
+  outline-offset: 2px;
+}
+
+.library-card .card-error {
+  margin: 0;
+  padding: 10px 12px;
+  color: #ffffff;
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  background: #5c1212;
+  border-radius: 6px;
+}
+
+.library-card .card-button {
+  width: 100%;
+  margin-top: 4px;
+  padding: 12px 18px;
+  color: #ff9f45;
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  background: #0f3d3e;
+  border-radius: 6px;
+  transition: transform 0.15s ease;
+}
+
+.library-card .card-button:hover:not(:disabled) {
+  background: #0f3d3e;
+  transform: translateY(-2px);
+}
+
+.library-card .card-button:focus-visible {
+  outline: 3px solid #0f3d3e;
+  outline-offset: 3px;
+}
+
+.library-card .card-button:disabled {
+  background: #0f3d3e;
+  opacity: 0.6;
+}
+
+.card-switch {
+  margin: 18px 0 0;
+  font-family: 'Courier Prime', 'Courier New', monospace;
+}
+
+.card-switch a {
+  color: inherit;
+  font-weight: 700;
+}
+
+/* The date stamp */
+.card-stamp {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 2px 10px;
+  color: #0f3d3e;
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-weight: 700;
+  border: 3px double #0f3d3e;
+  border-radius: 4px;
+  opacity: 0.55;
+  transform: rotate(4deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .library-card {
+    animation: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .card-scene {
+    padding: 8px 0 32px;
+  }
+
+  .library-card {
+    padding: 3.2rem 1.25rem 1.25rem;
+  }
+}
