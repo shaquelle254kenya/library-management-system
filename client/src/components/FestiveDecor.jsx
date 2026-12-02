@@ -76,25 +76,27 @@ function Doll({ className }) {
   );
 }
 
+// Placed inside the card, so the decorations move with it
 export default function FestiveDecor() {
   return (
-    <>
-      {/* Small row above the card on phones and narrow screens */}
-      <div className="card-garland" aria-hidden="true">
-        <Tree className="garland-tree" />
-        <Flower className="garland-flower" />
-        <Doll className="garland-doll" />
-        <Flower className="garland-flower" />
-        <Tree className="garland-tree" />
-      </div>
+    <div className="ring" aria-hidden="true">
+      {/* Sitting on the top edge */}
+      <Tree className="ring-item ring-tree-top" />
+      <Doll className="ring-item ring-doll-top" />
 
-      {/* Scattered around the card on wide screens */}
-      <div className="decor-side" aria-hidden="true">
-        <Tree className="decor decor-tree" />
-        <Doll className="decor decor-doll" />
-        <Flower className="decor decor-flower-a" />
-        <Flower className="decor decor-flower-b" />
-      </div>
-    </>
+      {/* Hanging below the bottom edge */}
+      <Flower className="ring-item ring-flower-bl" />
+      <Tree className="ring-item ring-tree-bottom" />
+      <Flower className="ring-item ring-flower-br" />
+
+      {/* Peeking over the side edges */}
+      <Flower className="ring-item ring-flower-left" />
+      <Flower className="ring-item ring-flower-right" />
+
+      {/* Extra pieces beside the card on wide screens */}
+      <Tree className="ring-item ring-wide ring-tree-outside" />
+      <Doll className="ring-item ring-wide ring-doll-outside" />
+      <Flower className="ring-item ring-wide ring-flower-outside" />
+    </div>
   );
 }
