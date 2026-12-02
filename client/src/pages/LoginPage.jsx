@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import useCardMode from '../hooks/useCardMode.js';
-
+import FestiveDecor from '../components/FestiveDecor.jsx';
 const API_URL = import.meta.env.VITE_API_URL;
 
 export default function LoginPage() {
@@ -62,6 +62,7 @@ export default function LoginPage() {
 
   return (
     <div className="card-scene">
+            <FestiveDecor />
       <section className="library-card">
         <h1 className="card-title">Library card</h1>
         <p className="card-sub">Log in to request books and book study spaces.</p>
