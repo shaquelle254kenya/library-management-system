@@ -61,9 +61,9 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="card-scene">
-            <FestiveDecor />
+        <div className="card-scene">
       <section className="library-card">
+        <FestiveDecor />
         <h1 className="card-title">Library card</h1>
         <p className="card-sub">Log in to request books and book study spaces.</p>
 
