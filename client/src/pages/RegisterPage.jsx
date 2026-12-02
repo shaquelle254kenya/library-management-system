@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import useCardMode from '../hooks/useCardMode.js';
 
 const API_URL = import.meta.env.VITE_API_URL;
 
 export default function RegisterPage() {
+  useCardMode();
+
   const navigate = useNavigate();
 
   // Controlled inputs: React state is the source of truth
@@ -73,47 +76,64 @@ export default function RegisterPage() {
   }
 
   return (
-    <section className="auth-page">
-      <h1>Create an account</h1>
+    <div className="card-scene">
+      <section className="library-card">
+        <h1 className="card-title">Library card</h1>
+        <p className="card-sub">Register to request books and book study spaces.</p>
 
-      <form className="auth-form" onSubmit={handleSubmit}>
-        <label htmlFor="register-name">Name</label>
-        <input
-          id="register-name"
-          type="text"
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-          autoComplete="name"
-        />
+        <form className="card-form" onSubmit={handleSubmit}>
+          <div className="card-field">
+            <label htmlFor="register-name">Name</label>
+            <input
+              id="register-name"
+              type="text"
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              autoComplete="name"
+            />
+          </div>
 
-        <label htmlFor="register-email">Email</label>
-        <input
-          id="register-email"
-          type="email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          autoComplete="email"
-        />
+          <div className="card-field">
+            <label htmlFor="register-email">Email</label>
+            <input
+              id="register-email"
+              type="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              autoComplete="email"
+            />
+          </div>
 
-        <label htmlFor="register-password">Password (at least 8 characters)</label>
-        <input
-          id="register-password"
-          type="password"
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          autoComplete="new-password"
-        />
+          <div className="card-field">
+            <label htmlFor="register-password">Password (8 characters or more)</label>
+            <input
+              id="register-password"
+              type="password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              autoComplete="new-password"
+            />
+          </div>
 
-        {error && <p className="form-error">{error}</p>}
+          {error && (
+            <p className="card-error" role="alert">
+              {error}
+            </p>
+          )}
 
-        <button type="submit" disabled={submitting}>
-          {submitting ? 'Creating account...' : 'Register'}
-        </button>
-      </form>
+          <button type="submit" className="card-button" disabled={submitting}>
+            {submitting ? 'Creating account...' : 'Register'}
+          </button>
+        </form>
 
-      <p>
-        Already have an account? <Link to="/login">Log in</Link>
-      </p>
-    </section>
+        <p className="card-switch">
+          Already registered? <Link to="/login">Log in</Link>
+        </p>
+
+        <span className="card-stamp" aria-hidden="true">
+          Due back in 14 days
+        </span>
+      </section>
+    </div>
   );
 }
