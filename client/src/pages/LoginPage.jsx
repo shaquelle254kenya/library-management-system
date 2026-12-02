@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import useCardMode from '../hooks/useCardMode.js';
 
 const API_URL = import.meta.env.VITE_API_URL;
 
 export default function LoginPage() {
+  useCardMode();
+
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -58,38 +61,53 @@ export default function LoginPage() {
   }
 
   return (
-    <section className="auth-page">
-      <h1>Log in</h1>
+    <div className="card-scene">
+      <section className="library-card">
+        <h1 className="card-title">Library card</h1>
+        <p className="card-sub">Log in to request books and book study spaces.</p>
 
-      <form className="auth-form" onSubmit={handleSubmit}>
-        <label htmlFor="login-email">Email</label>
-        <input
-          id="login-email"
-          type="email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          autoComplete="email"
-        />
+        <form className="card-form" onSubmit={handleSubmit}>
+          <div className="card-field">
+            <label htmlFor="login-email">Email</label>
+            <input
+              id="login-email"
+              type="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              autoComplete="email"
+            />
+          </div>
 
-        <label htmlFor="login-password">Password</label>
-        <input
-          id="login-password"
-          type="password"
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          autoComplete="current-password"
-        />
+          <div className="card-field">
+            <label htmlFor="login-password">Password</label>
+            <input
+              id="login-password"
+              type="password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              autoComplete="current-password"
+            />
+          </div>
 
-        {error && <p className="form-error">{error}</p>}
+          {error && (
+            <p className="card-error" role="alert">
+              {error}
+            </p>
+          )}
 
-        <button type="submit" disabled={submitting}>
-          {submitting ? 'Logging in...' : 'Log in'}
-        </button>
-      </form>
+          <button type="submit" className="card-button" disabled={submitting}>
+            {submitting ? 'Logging in...' : 'Log in'}
+          </button>
+        </form>
 
-      <p>
-        New here? <Link to="/register">Create an account</Link>
-      </p>
-    </section>
+        <p className="card-switch">
+          No card yet? <Link to="/register">Register</Link>
+        </p>
+
+        <span className="card-stamp" aria-hidden="true">
+          Due back in 14 days
+        </span>
+      </section>
+    </div>
   );
 }
