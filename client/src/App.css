@@ -679,3 +679,83 @@ body.card-mode .nav-links a.reading-list-count {
     padding: 3.2rem 1.25rem 1.25rem;
   }
 }
+/* ---------- Festive decorations ---------- */
+
+.card-scene {
+  position: relative;
+  flex-wrap: wrap;
+}
+
+/* Phones and narrow screens: a small row above the card */
+.card-garland {
+  flex: 0 0 100%;
+  order: -1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.garland-tree {
+  height: 72px;
+  width: auto;
+}
+
+.garland-flower {
+  height: 48px;
+  width: auto;
+}
+
+.garland-doll {
+  height: 70px;
+  width: auto;
+}
+
+/* Wide screens: scattered around the card */
+.decor-side {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.decor {
+  position: absolute;
+  height: auto;
+}
+
+.decor-tree {
+  left: 2%;
+  top: 40px;
+  width: 170px;
+}
+
+.decor-doll {
+  right: 5%;
+  top: 70px;
+  width: 110px;
+}
+
+.decor-flower-a {
+  left: 14%;
+  bottom: 8px;
+  width: 90px;
+}
+
+.decor-flower-b {
+  right: 3%;
+  bottom: 40px;
+  width: 80px;
+  transform: rotate(20deg);
+}
+
+@media (min-width: 900px) {
+  .card-garland {
+    display: none;
+  }
+
+  .decor-side {
+    display: block;
+  }
+}
