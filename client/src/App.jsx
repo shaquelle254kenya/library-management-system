@@ -1,9 +1,9 @@
 import { Link, Route, Routes } from 'react-router-dom';
-import AdminRoute from './components/AdminRoute.jsx';
 import Navbar from './components/Navbar.jsx';
-import ProtectedRoute from './components/ProtectedRoute.jsx';
+import RequireRole from './components/RequireRole.jsx';
 import { ReadingListProvider } from './context/ReadingListContext.jsx';
 import AdminBookings from './pages/admin/AdminBookings.jsx';
+import AdminBookTexts from './pages/admin/AdminBookTexts.jsx';
 import AdminBorrowRequests from './pages/admin/AdminBorrowRequests.jsx';
 import BookDetail from './pages/BookDetail.jsx';
 import HomePage from './pages/HomePage.jsx';
@@ -15,6 +15,16 @@ import RegisterPage from './pages/RegisterPage.jsx';
 import SpaceBookingPage from './pages/SpaceBookingPage.jsx';
 import './App.css';
 
+// Wraps a page so only logged-in patrons can open it
+function patron(page) {
+  return <RequireRole role="PATRON">{page}</RequireRole>;
+}
+
+// Wraps a page so only logged-in librarians can open it
+function librarian(page) {
+  return <RequireRole role="LIBRARIAN">{page}</RequireRole>;
+}
+
 export default function App() {
   return (
     <ReadingListProvider>
@@ -23,56 +33,31 @@ export default function App() {
 
         <main className="site-main">
           <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/books/:id" element={<BookDetail />} />
-            <Route path="/reading-list" element={<ReadingListPage />} />
+            {/* Open to everyone */}
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
-            <Route
-              path="/my-books"
-              element={
-                <ProtectedRoute>
-                  <MyBooksPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/read/:id"
-              element={
-                <ProtectedRoute>
-                  <ReaderPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/book-space"
-              element={
-                <ProtectedRoute>
-                  <SpaceBookingPage />
-                </ProtectedRoute>
-              }
-            />
+
+            {/* Patrons only */}
+            <Route path="/" element={patron(<HomePage />)} />
+            <Route path="/books/:id" element={patron(<BookDetail />)} />
+            <Route path="/reading-list" element={patron(<ReadingListPage />)} />
+            <Route path="/my-books" element={patron(<MyBooksPage />)} />
+            <Route path="/read/:id" element={patron(<ReaderPage />)} />
+            <Route path="/book-space" element={patron(<SpaceBookingPage />)} />
+
+            {/* Librarians only */}
             <Route
               path="/admin/borrow-requests"
-              element={
-                <AdminRoute>
-                  <AdminBorrowRequests />
-                </AdminRoute>
-              }
+              element={librarian(<AdminBorrowRequests />)}
             />
-            <Route
-              path="/admin/bookings"
-              element={
-                <AdminRoute>
-                  <AdminBookings />
-                </AdminRoute>
-              }
-            />
+            <Route path="/admin/bookings" element={librarian(<AdminBookings />)} />
+            <Route path="/admin/book-texts" element={librarian(<AdminBookTexts />)} />
+
             <Route
               path="*"
               element={
                 <p className="message">
-                  Page not found. <Link to="/">Back to the catalog</Link>
+                  Page not found. <Link to="/">Go back</Link>
                 </p>
               }
             />
