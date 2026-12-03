@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 const API_URL = import.meta.env.VITE_API_URL;
-const STATUS_FILTERS = ['PENDING', 'APPROVED', 'REJECTED', 'RETURNED', ''];
+const STATUS_FILTERS = ['', 'PENDING', 'APPROVED', 'REJECTED', 'RETURNED'];
 
 async function readErrorMessage(response, fallback) {
   const body = await response.json().catch(() => ({}));
@@ -13,7 +13,8 @@ export default function AdminBorrowRequests() {
   const token = localStorage.getItem('token');
 
   const [requests, setRequests] = useState([]);
-  const [status, setStatus] = useState('PENDING');
+  // Start on "All requests" so approved books stay visible and can be marked returned
+  const [status, setStatus] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
@@ -143,6 +144,11 @@ export default function AdminBorrowRequests() {
                     <span className={`status-badge status-${request.status.toLowerCase()}`}>
                       {request.status}
                     </span>
+                    {request.status === 'APPROVED' && request.returnRequestedAt && (
+                      <div className="return-flag">
+                        <span className="status-badge status-pending">Return requested</span>
+                      </div>
+                    )}
                   </td>
                   <td>
                     {request.dueDate
