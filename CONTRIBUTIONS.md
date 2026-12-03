@@ -1,4 +1,4 @@
-# Contributions
+a# Contributions
 
 ## Shaquelle (GitHub: shaquelle254kenya)
 
@@ -12,6 +12,9 @@ I completed this capstone individually, with permission from the course. I built
 - Role-based access with `JwtAuthGuard`, `RolesGuard` and the `@Roles()` decorator
 - Borrow requests: patron requests, librarian approval, due dates, and the late-fine calculator
 - Space bookings with a server-side overlap check that returns 409 on a clash
+- - Return requests from patrons, and a reader endpoint that only serves a book's text while the patron's own request is approved
+- Librarian upload of full book texts, kept in a separate table from the catalog
+- Strict separation of the patron and librarian roles across every protected route
 - **Advanced feature:** book reviews and star ratings, one review per user per book, with average ratings
 
 **Frontend (React, Vite)**
@@ -21,6 +24,10 @@ I completed this capstone individually, with permission from the course. I built
 - Space booking form connected to the API
 - Admin pages for borrow requests and bookings
 - Reviews and ratings on the book detail page
+- - The whole site locked behind login, with separate menus and landing pages for patrons, librarians and visitors
+- A My books page with return requests, and a paged reader that remembers your place
+- A librarian page for uploading book texts
+- A custom "library card" login and register design with a Christmas theme, drawn in code
 
 **Testing**
 - Unit tests for the fine calculator, `RolesGuard`, `BookingsService` and `BorrowRequestsService`
