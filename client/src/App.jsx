@@ -8,6 +8,8 @@ import AdminBorrowRequests from './pages/admin/AdminBorrowRequests.jsx';
 import BookDetail from './pages/BookDetail.jsx';
 import HomePage from './pages/HomePage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
+import MyBooksPage from './pages/MyBooksPage.jsx';
+import ReaderPage from './pages/ReaderPage.jsx';
 import ReadingListPage from './pages/ReadingListPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
 import SpaceBookingPage from './pages/SpaceBookingPage.jsx';
@@ -26,6 +28,22 @@ export default function App() {
             <Route path="/reading-list" element={<ReadingListPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
+            <Route
+              path="/my-books"
+              element={
+                <ProtectedRoute>
+                  <MyBooksPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/read/:id"
+              element={
+                <ProtectedRoute>
+                  <ReaderPage />
+                </ProtectedRoute>
+              }
+            />
             <Route
               path="/book-space"
               element={
