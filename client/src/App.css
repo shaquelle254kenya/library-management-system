@@ -984,3 +984,15 @@ body.card-mode .nav-links a.reading-list-count {
     font-size: 1.05rem;
   }
 }
+/* Reader pager */
+.reader-pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 16px;
+}
+
+.reader-pager button {
+  margin: 0;
+}
