@@ -52,7 +52,11 @@ export default function LoginPage() {
       localStorage.setItem('token', data.access_token);
       localStorage.setItem('user', JSON.stringify(data.user));
 
-      navigate(redirectTo, { replace: true });
+            // Librarians go to their own area, patrons to where they were heading
+      navigate(
+        data.user.role === 'LIBRARIAN' ? '/admin/borrow-requests' : redirectTo,
+        { replace: true },
+      );
     } catch {
       setError('Sorry, we could not log you in. Please try again.');
     } finally {
