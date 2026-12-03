@@ -5,7 +5,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { BorrowStatus, Role } from '@prisma/client';
+import { BorrowStatus } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()
@@ -48,8 +48,9 @@ export class LoansService {
     });
   }
 
-  // Patron with an approved request (or a librarian): read the book's text
-  async readBook(user: { id: number; role: string }, bookId: number) {
+  // Patron: read a book, but only while their own borrow request is approved.
+  // Librarians cannot read borrowers' books.
+  async readBook(userId: number, bookId: number) {
     const book = await this.prisma.book.findUnique({
       where: { id: bookId },
       select: { id: true, title: true, author: true },
@@ -59,18 +60,15 @@ export class LoansService {
       throw new NotFoundException(`Book with id ${bookId} not found`);
     }
 
-    if (user.role !== Role.LIBRARIAN) {
-      // The patron must currently be borrowing this book
-      const borrowing = await this.prisma.borrowRequest.findFirst({
-        where: { userId: user.id, bookId, status: BorrowStatus.APPROVED },
-        select: { id: true },
-      });
+    const borrowing = await this.prisma.borrowRequest.findFirst({
+      where: { userId, bookId, status: BorrowStatus.APPROVED },
+      select: { id: true },
+    });
 
-      if (!borrowing) {
-        throw new ForbiddenException(
-          'You can read this book once a librarian approves your borrow request.',
-        );
-      }
+    if (!borrowing) {
+      throw new ForbiddenException(
+        'You can read this book once a librarian approves your borrow request.',
+      );
     }
 
     const content = await this.prisma.bookContent.findUnique({
@@ -89,5 +87,25 @@ export class LoansService {
       author: book.author,
       text: content.text,
     };
+  }
+
+  // Librarian: save (or replace) the full text of a book
+  async saveContent(bookId: number, text: string) {
+    const book = await this.prisma.book.findUnique({
+      where: { id: bookId },
+      select: { id: true, title: true },
+    });
+
+    if (!book) {
+      throw new NotFoundException(`Book with id ${bookId} not found`);
+    }
+
+    await this.prisma.bookContent.upsert({
+      where: { bookId },
+      update: { text },
+      create: { bookId, text },
+    });
+
+    return { bookId: book.id, title: book.title, characters: text.length };
   }
 }
