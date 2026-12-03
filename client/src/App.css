@@ -891,3 +891,96 @@ body.card-mode .nav-links a.reading-list-count {
     top: 40px;
   }
 }
+/* My books */
+.my-books-page {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.loan-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.loan-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0;
+}
+
+.loan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.loan-actions .list-button {
+  margin: 0;
+}
+
+.read-link {
+  padding: 6px 14px;
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  background: #1e3a8a;
+  border-radius: 6px;
+}
+
+.read-link:hover {
+  background: #2563eb;
+}
+
+.return-flag {
+  margin-top: 6px;
+}
+
+/* Reader */
+.reader {
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 28px 24px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.reader-title {
+  margin: 8px 0 4px;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.reader-author {
+  margin: 0 0 20px;
+  color: #555;
+}
+
+.reader-text {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.15rem;
+  line-height: 1.8;
+}
+
+.reader-text p {
+  margin: 0 0 1.2em;
+}
+
+@media (max-width: 600px) {
+  .reader {
+    padding: 18px 16px;
+  }
+
+  .reader-text {
+    font-size: 1.05rem;
+  }
+}
