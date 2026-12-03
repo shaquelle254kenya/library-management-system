@@ -17,47 +17,61 @@ export default function Navbar() {
   // so it notices right after the user logs in or out
   useLocation();
 
-  const isLoggedIn = Boolean(localStorage.getItem('token'));
-  const isLibrarian = getUser()?.role === 'LIBRARIAN';
+  const user = getUser();
+  const isLoggedIn = Boolean(localStorage.getItem('token') && user);
+  const isLibrarian = isLoggedIn && user.role === 'LIBRARIAN';
+  const isPatron = isLoggedIn && user.role === 'PATRON';
 
   function handleLogout() {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
-    navigate('/');
+    navigate('/login');
   }
 
   return (
     <header className="site-header">
       <nav className="navbar">
-        <Link to="/" className="site-title">
+        <Link
+          to={isLibrarian ? '/admin/borrow-requests' : '/'}
+          className="site-title"
+        >
           Library Catalog
         </Link>
 
         <div className="nav-links">
-          <Link to="/">Catalog</Link>
-          {isLoggedIn && <Link to="/my-books">My books</Link>}
-          <Link to="/book-space">Book a space</Link>
-
-          {isLibrarian && (
-            <>
-              <Link to="/admin/borrow-requests">Requests</Link>
-              <Link to="/admin/bookings">Bookings</Link>
-            </>
-          )}
-
-          <Link to="/reading-list" className="reading-list-count">
-            Reading list: <strong>{count}</strong>
-          </Link>
-
-          {isLoggedIn ? (
-            <button type="button" className="nav-button" onClick={handleLogout}>
-              Log out
-            </button>
-          ) : (
+          {/* Visitors only see log in and register */}
+          {!isLoggedIn && (
             <>
               <Link to="/login">Log in</Link>
               <Link to="/register">Register</Link>
             </>
+          )}
+
+          {/* Patron menu */}
+          {isPatron && (
+            <>
+              <Link to="/">Catalog</Link>
+              <Link to="/my-books">My books</Link>
+              <Link to="/book-space">Book a space</Link>
+              <Link to="/reading-list" className="reading-list-count">
+                Reading list: <strong>{count}</strong>
+              </Link>
+            </>
+          )}
+
+          {/* Librarian menu */}
+          {isLibrarian && (
+            <>
+              <Link to="/admin/borrow-requests">Requests</Link>
+              <Link to="/admin/bookings">Bookings</Link>
+              <Link to="/admin/book-texts">Book texts</Link>
+            </>
+          )}
+
+          {isLoggedIn && (
+            <button type="button" className="nav-button" onClick={handleLogout}>
+              Log out
+            </button>
           )}
         </div>
       </nav>
