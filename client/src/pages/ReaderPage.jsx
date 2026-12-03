@@ -6,7 +6,9 @@ const PAGE_SIZE = 1800; // characters per page
 
 // Split the book into pages at paragraph breaks
 function splitIntoPages(text) {
-  const paragraphs = text.replace(/\r\n/g, '\n').split(/\n\s*\n/);
+    const normalised = text.replace(/\r\n/g, '\n');
+  // Use blank lines as paragraph breaks, or single line breaks if there are none
+  const paragraphs = normalised.split(/\n\s*\n/.test(normalised) ? /\n\s*\n/ : /\n/);
   const pages = [];
   let current = [];
   let length = 0;
