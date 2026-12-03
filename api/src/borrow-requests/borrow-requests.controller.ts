@@ -31,6 +31,8 @@ export class BorrowRequestsController {
 
   // Patron: request the books in their reading list
   @Post()
+  @UseGuards(RolesGuard)
+  @Roles(Role.PATRON)
   create(
     @Req() req: AuthenticatedRequest,
     @Body() dto: CreateBorrowRequestDto,
@@ -41,6 +43,8 @@ export class BorrowRequestsController {
 
   // Patron: see my own requests
   @Get('mine')
+  @UseGuards(RolesGuard)
+  @Roles(Role.PATRON)
   findMine(@Req() req: AuthenticatedRequest) {
     return this.borrowRequestsService.findMine(req.user.id);
   }
