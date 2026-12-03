@@ -9,10 +9,23 @@ const genreNames = [
   'Technology',
   'History',
   'Fantasy',
+  'Classics',
 ];
 
+interface SeedBook {
+  title: string;
+  author: string;
+  isbn: string;
+  publishedYear: number;
+  totalCopies: number;
+  genre: string;
+  // Text readers can open once their borrow request is approved.
+  // Only public-domain text belongs here.
+  content?: string;
+}
+
 // Sample data. The ISBNs are made-up placeholders, not real ones.
-const books = [
+const books: SeedBook[] = [
   // African Literature
   { title: 'Things Fall Apart', author: 'Chinua Achebe', isbn: 'SAMPLE-0001', publishedYear: 1958, totalCopies: 3, genre: 'African Literature' },
   { title: 'Weep Not, Child', author: 'Ngugi wa Thiongo', isbn: 'SAMPLE-0002', publishedYear: 1964, totalCopies: 2, genre: 'African Literature' },
@@ -40,6 +53,39 @@ const books = [
   { title: 'The Hobbit', author: 'J. R. R. Tolkien', isbn: 'SAMPLE-0016', publishedYear: 1937, totalCopies: 3, genre: 'Fantasy' },
   { title: 'A Wizard of Earthsea', author: 'Ursula K. Le Guin', isbn: 'SAMPLE-0017', publishedYear: 1968, totalCopies: 2, genre: 'Fantasy' },
   { title: 'The Name of the Wind', author: 'Patrick Rothfuss', isbn: 'SAMPLE-0018', publishedYear: 2007, totalCopies: 2, genre: 'Fantasy' },
+
+  // Public-domain books with readable text (opening passages)
+  {
+    title: "Alice's Adventures in Wonderland",
+    author: 'Lewis Carroll',
+    isbn: 'SAMPLE-0019',
+    publishedYear: 1865,
+    totalCopies: 2,
+    genre: 'Fantasy',
+    content: `Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, "and what is the use of a book," thought Alice "without pictures or conversations?"
+
+So she was considering in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid), whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her.`,
+  },
+  {
+    title: 'The Time Machine',
+    author: 'H. G. Wells',
+    isbn: 'SAMPLE-0020',
+    publishedYear: 1895,
+    totalCopies: 2,
+    genre: 'Science Fiction',
+    content: `The Time Traveller (for so it will be convenient to speak of him) was expounding a recondite matter to us. His grey eyes shone and twinkled, and his usually pale face was flushed and animated. The fire burned brightly, and the soft radiance of the incandescent lights in the lilies of silver caught the bubbles that flashed and passed in our glasses.`,
+  },
+  {
+    title: 'Pride and Prejudice',
+    author: 'Jane Austen',
+    isbn: 'SAMPLE-0021',
+    publishedYear: 1813,
+    totalCopies: 2,
+    genre: 'Classics',
+    content: `It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.
+
+However little known the feelings or views of such a man may be on his first entering a neighbourhood, this truth is so well fixed in the minds of the surrounding families, that he is considered the rightful property of some one or other of their daughters.`,
+  },
 ];
 
 async function main() {
@@ -57,16 +103,20 @@ async function main() {
 
   // Create the books, each linked to its genre through genreId
   for (const book of books) {
-    const { genre, ...data } = book;
+    const { genre, content, ...data } = book;
 
     await prisma.book.upsert({
       where: { isbn: data.isbn },
       update: {},
-      create: { ...data, genreId: genreIds[genre] },
+      create: {
+        ...data,
+        genreId: genreIds[genre],
+        ...(content ? { bookContent: { create: { text: content } } } : {}),
+      },
     });
   }
 
-   // Spaces patrons can book (names match the booking form)
+  // Spaces patrons can book (names match the booking form)
   const spaces = [
     { name: 'Quiet study room', capacity: 4 },
     { name: 'Group study room', capacity: 8 },
@@ -81,14 +131,16 @@ async function main() {
       create: space,
     });
   }
+
   // Sample librarian account for testing the protected routes.
-  // Sample credentials for local testing only. Change them for real use.
-    const librarianPassword = process.env.LIBRARIAN_PASSWORD ?? 'Librarian123!';
+  // On the live site the password comes from the LIBRARIAN_PASSWORD
+  // environment variable. The fallback is for local development only.
+  const librarianPassword = process.env.LIBRARIAN_PASSWORD ?? 'Librarian123!';
   const passwordHash = await bcrypt.hash(librarianPassword, 10);
 
   await prisma.user.upsert({
     where: { email: 'librarian@library.test' },
-        update: { password: passwordHash, role: 'LIBRARIAN' },
+    update: { password: passwordHash, role: 'LIBRARIAN' },
     create: {
       email: 'librarian@library.test',
       name: 'Sample Librarian',
