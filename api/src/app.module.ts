@@ -5,6 +5,7 @@ import { BookingsModule } from './bookings/bookings.module';
 import { BooksModule } from './books/books.module';
 import { BorrowRequestsModule } from './borrow-requests/borrow-requests.module';
 import { GenresModule } from './genres/genres.module';
+import { LoansModule } from './loans/loans.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { ReviewsModule } from './reviews/reviews.module';
 import { SpacesModule } from './spaces/spaces.module';
@@ -21,6 +22,7 @@ import { SpacesModule } from './spaces/spaces.module';
     BookingsModule,
     SpacesModule,
     ReviewsModule,
+    LoansModule,
   ],
 })
 export class AppModule {}
