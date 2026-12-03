@@ -1,6 +1,6 @@
 # Library Management System
 
-A full-stack library system. Patrons browse and search a book catalog, build a reading list, send borrow requests and book study spaces. Librarians approve requests, track returns and fines, and see every space booking. Patrons can also rate and review books.
+A full-stack library system with two separate experiences. **Patrons** browse and search a book catalog, build a reading list, borrow books, read them while they are borrowed, request returns, book study spaces and review books. **Librarians** manage the library: they approve borrow requests, track returns and fines, see every space booking and upload book texts. The whole website sits behind login, so visitors first see Log in and Register.
 
 ## Live demo
 
@@ -9,30 +9,50 @@ A full-stack library system. Patrons browse and search a book catalog, build a r
 
 The API runs on a free plan that sleeps when idle, so the **first load can take about 50 seconds**. Open the API link once to wake it up before using the site.
 
-**Try it:** register a patron account on the site to borrow books and book spaces. The librarian account is `librarian@library.test`. Its password on the live site is private and available to instructors on request.
+**Try it:** register a patron account on the site. The librarian account is `librarian@library.test`. Its password on the live site is private and available to instructors on request.
+
+## Roles
+
+| | Patron | Librarian |
+|---|---|---|
+| Browse and search the catalog | Yes | No (has its own area) |
+| Reading list, borrow requests, return requests | Yes | No |
+| Read a borrowed book | Yes, while the request is approved | No |
+| Book study spaces, post reviews | Yes | No |
+| Approve, reject and mark requests returned | No | Yes |
+| See all space bookings | No | Yes |
+| Upload book texts | No | Yes |
+
+Both roles use the same login. The `role` stored on the account decides everything, and the API enforces it with guards, so it cannot be bypassed by typing a web address or calling the API directly. Nobody can register as a librarian.
 
 ## Features
 
-**For patrons**
+**Patrons**
 - Browse the catalog with live search (title or author, debounced) and a genre filter
-- Book detail pages with the author, ISBN, year and copies
+- Book detail pages with the author, ISBN, year, copies and star ratings
 - A reading list kept in `localStorage`, so it survives a refresh
 - Send a borrow request for every book in the reading list at once
+- **My books:** see the status of every request, the due date and any late fine, and **request a return**
+- **Reader:** read a borrowed book in pages with Next and Previous. It remembers where you stopped, and access ends when the book is returned
 - Book a study space for a date and time, with a server-side check that blocks overlapping bookings
-- Register and log in with JWT authentication
 - **Advanced feature: book reviews and star ratings.** One review per user per book, with average ratings on each book page
 
-**For librarians**
-- Approve or reject borrow requests, and mark books as returned
+**Librarians**
+- Approve or reject borrow requests, see which patrons asked to return a book, and mark books as returned
 - Due dates are set by the server (14 days), and late returns get an automatic fine (10 KES per late day)
 - Admin pages for all borrow requests and all space bookings
-- Delete any review
+- **Book texts:** upload the full text of a book (`.txt`) so patrons can read it while borrowing
 
 **Security**
 - Passwords are hashed with bcrypt, and login uses signed JWTs
-- Librarian-only routes are enforced on the server with `JwtAuthGuard` and `RolesGuard`, not just hidden in the interface
-- Request bodies are validated and unknown fields are stripped, so nobody can sign themselves up as a librarian
+- Every protected route is checked on the server with `JwtAuthGuard` and `RolesGuard`, not just hidden in the interface
+- Request bodies are validated and unknown fields are stripped, so nobody can give themselves a role
+- Book text is only sent to a patron whose own request is approved, and it is shown as plain text, never as HTML
 - Secrets live in environment variables and are never committed
+
+## About the book texts
+
+Only **public-domain** books (for example from [Project Gutenberg](https://www.gutenberg.org)) are stored with readable text, because copyrighted books cannot be shared. The seed includes the openings of *Alice's Adventures in Wonderland*, *The Time Machine* and *Pride and Prejudice*, and a librarian can upload the full text of more public-domain titles. A book with no stored text tells the patron to collect it from the library.
 
 ## Tech stack
 
@@ -108,7 +128,7 @@ npx prisma db push
 npx prisma db seed
 npm run start:dev
 ```
-The API runs at http://localhost:3000. The seed adds 5 genres, 18 books, 4 bookable spaces and a librarian account (`librarian@library.test`). Without `LIBRARIAN_PASSWORD`, the seed uses a sample password from `prisma/seed.ts`, which is for local development only.
+The API runs at http://localhost:3000. The seed adds 6 genres, 21 books (3 with readable text), 4 bookable spaces and a librarian account (`librarian@library.test`). Without `LIBRARIAN_PASSWORD`, the seed uses a sample password from `prisma/seed.ts`, which is for local development only.
 
 ### 3. Start the website
 In a second terminal:
@@ -132,7 +152,7 @@ cd api
 npm test          # unit tests
 npm run test:e2e  # end-to-end tests
 ```
-The tests use a mocked database, so they never touch your real data. They cover the riskiest logic: role checks, the booking conflict check, borrow request status rules, and the late-fine calculation.
+The tests use a mocked database, so they never touch your real data. They cover the riskiest logic: role checks (patron and librarian separation), the booking conflict check, borrow request status rules, return requests, borrower-only reading, and the late-fine calculation.
 
 ## API overview
 
@@ -143,16 +163,19 @@ The tests use a mocked database, so they never touch your real data. They cover 
 | | `POST /genres`, `PATCH /genres/:id`, `DELETE /genres/:id` | Librarian |
 | Books | `GET /books` (`genreId`, `search`, `page`, `limit`), `GET /books/:id` | Public |
 | | `POST /books`, `PATCH /books/:id`, `DELETE /books/:id` | Librarian |
+| Book text | `PUT /books/:id/content` | Librarian |
+| | `GET /books/:id/read` | Patron with an approved request |
 | Reviews | `GET /books/:id/reviews` | Public |
-| | `POST /books/:id/reviews` | Logged in |
+| | `POST /books/:id/reviews` | Patron |
 | | `DELETE /reviews/:id` | Owner or librarian |
-| Borrow requests | `POST /borrow-requests`, `GET /borrow-requests/mine` | Logged in |
+| Borrow requests | `POST /borrow-requests`, `GET /borrow-requests/mine` | Patron |
+| | `PATCH /borrow-requests/:id/return-request` | Patron (own request) |
 | | `GET /borrow-requests`, `PATCH /borrow-requests/:id` | Librarian |
 | Spaces | `GET /spaces` | Public |
-| Bookings | `POST /bookings` (409 on a clash), `GET /bookings/mine` | Logged in |
+| Bookings | `POST /bookings` (409 on a clash), `GET /bookings/mine` | Patron |
 | | `GET /bookings` | Librarian |
 
-A Postman collection with a request for every endpoint is in [`docs/postman_collection.json`](docs/postman_collection.json).
+The catalog read endpoints (`GET /books`, `GET /genres`, `GET /spaces`, reviews) are public by design, because they hold no private data. Borrowing, booking, reviewing and reading are all protected. A Postman collection with a request for the original endpoints is in [`docs/postman_collection.json`](docs/postman_collection.json).
 
 ## More documents
 
@@ -174,6 +197,7 @@ I also added an index on `genreId`, so finding all books in a genre stays fast a
 
 ### Other decisions
 
+- **Book text lives in its own table (`BookContent`)**, not on `Book`. A whole novel is large, and keeping it separate means catalog queries never load it. It is only read when an approved borrower opens the reader.
 - **Enums** for `Role`, `BorrowStatus` and `BookingStatus` mean the database only accepts valid values, so a typo like `"librarain"` is impossible.
 - **Unique fields:** `User.email`, `Genre.name` and `Book.isbn` are `@unique`, and a review is unique per `(userId, bookId)`, so a user can review a book only once.
 - **Fines are whole numbers** (KES) to avoid decimal rounding problems, and the server calculates them from the stored due date and its own clock. Clients can never set their own fine.
