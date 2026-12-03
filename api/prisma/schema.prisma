@@ -50,6 +50,7 @@ model Book {
   publishedYear  Int?
   totalCopies    Int             @default(1)
   genreId        Int
+  bookContent    BookContent?
   genre          Genre           @relation(fields: [genreId], references: [id])
   createdAt      DateTime        @default(now())
   borrowRequests BorrowRequest[]
@@ -68,6 +69,7 @@ model BorrowRequest {
   requestedAt DateTime     @default(now())
   dueDate     DateTime?
   returnedAt  DateTime?
+  returnRequestedAt DateTime?
   fineAmount  Int          @default(0)
 
   @@index([userId])
@@ -108,4 +110,9 @@ model Review {
   // One review per user per book
   @@unique([userId, bookId])
   @@index([bookId])
+}
+model BookContent {
+  bookId Int    @id
+  book   Book   @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  text   String @db.Text
 }
