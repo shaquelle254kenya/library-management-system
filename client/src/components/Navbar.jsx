@@ -35,6 +35,7 @@ export default function Navbar() {
 
         <div className="nav-links">
           <Link to="/">Catalog</Link>
+          {isLoggedIn && <Link to="/my-books">My books</Link>}
           <Link to="/book-space">Book a space</Link>
 
           {isLibrarian && (
