@@ -27,6 +27,8 @@ export class BookingsController {
 
   // Patron: book a space. A clash with an existing booking returns 409
   @Post()
+  @UseGuards(RolesGuard)
+  @Roles(Role.PATRON)
   create(@Req() req: AuthenticatedRequest, @Body() dto: CreateBookingDto) {
     // The user id comes from the verified token, never from the request body
     return this.bookingsService.create(req.user.id, dto);
@@ -34,6 +36,8 @@ export class BookingsController {
 
   // Patron: see my own bookings
   @Get('mine')
+  @UseGuards(RolesGuard)
+  @Roles(Role.PATRON)
   findMine(@Req() req: AuthenticatedRequest) {
     return this.bookingsService.findMine(req.user.id);
   }
