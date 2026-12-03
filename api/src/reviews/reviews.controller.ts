@@ -11,7 +11,10 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common';
+import { Role } from '@prisma/client';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { Roles } from '../auth/roles.decorator';
+import { RolesGuard } from '../auth/roles.guard';
 import { CreateReviewDto } from './dto/create-review.dto';
 import { ReviewsService } from './reviews.service';
 
@@ -30,9 +33,10 @@ export class ReviewsController {
     return this.reviewsService.findForBook(bookId);
   }
 
-  // Logged-in users: review a book (the user id comes from the token)
+  // Patrons only: review a book (the user id comes from the token)
   @Post('books/:bookId/reviews')
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.PATRON)
   create(
     @Req() req: AuthenticatedRequest,
     @Param('bookId', ParseIntPipe) bookId: number,
